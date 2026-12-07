@@ -15,7 +15,11 @@ def main(arguments = []):
     for i in range(size):
         folder_name = f"problem_{i + 1}"
         folder_dir = os.path.join(working_dir, folder_name)
-        os.makedirs(folder_dir, exist_ok=True)
+
+        if os.path.exists(folder_dir):
+            continue
+
+        os.makedirs(folder_dir)
 
         with open(os.path.join(folder_dir, "main.cpp"), "w") as f:
             f.write(CPP)
