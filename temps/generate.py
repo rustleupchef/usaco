@@ -4,8 +4,8 @@ import sys
 with open("temps/templates/main.cpp", 'r') as f:
     CPP = f.read()
 
-with open("temps/templates/main.py", 'r') as f:
-    PYTHON = f.read()
+with open("temps/templates/check.py", 'r') as f:
+    CHECK = f.read()
 
 def main(arguments = []):
     size = int(arguments[0]) if len(arguments) > 0 else 3
@@ -24,18 +24,11 @@ def main(arguments = []):
         with open(os.path.join(folder_dir, "main.cpp"), "w") as f:
             f.write(CPP)
 
-        with open(os.path.join(folder_dir, "main.py"), "w") as f:
-            f.write(PYTHON)
+        with open(os.path.join(folder_dir, "check.py"), "w") as f:
+            f.write(CHECK)
 
-        input_dir = os.path.join(folder_dir, "inputs")
-        os.makedirs(input_dir, exist_ok=True)
-        with open(os.path.join(input_dir, "input1.txt"), "w") as f:
-            pass
-
-        output_dir = os.path.join(folder_dir, "outputs")
-        os.makedirs(output_dir, exist_ok=True)
-        with open(os.path.join(output_dir, "output1.txt"), "w") as f:
-            pass
+        io_dir = os.path.join(folder_dir, "IO")
+        os.makedirs(io_dir, exist_ok=True)
 
 
 if __name__ == "__main__":
