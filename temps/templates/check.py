@@ -5,7 +5,7 @@ import difflib
 
 def main():
     subprocess.run(["g++", "main.cpp"])
-    highest = max([int(f[0]) for f in os.listdir("IO")])
+    highest = max([int(f.split(".")[0]) for f in os.listdir("IO")])
 
     for i in range(1, highest + 1):
         with open(f"IO/{i}.in", "r") as f:
